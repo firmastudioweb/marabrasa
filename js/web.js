@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const q = new URLSearchParams(location.search), CAPTURA = q.has("captura");
   /* ?movimiento=si fuerza las animaciones aunque el sistema las tenga desactivadas; ?movimiento=no las quita */
-  let quieto = q.get("movimiento") === "no" || (q.get("movimiento") !== "si" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let quieto = q.get("movimiento") === "no";
   const raiz = document.documentElement; raiz.classList.toggle("quieto", quieto); raiz.classList.toggle("captura", CAPTURA);
 
   const PLATOS = [
